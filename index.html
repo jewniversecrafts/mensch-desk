@@ -208,11 +208,10 @@ const P={
 // lower listed tier for "too expensive"
 const LOWER={keepsake:"tree11",dreidelName:"doorsign",dreidel:"doorsign",shelf:"doorsign",doorsign:"winetag",box:"mitzvahSign",tree11:"tree6",tree6:"heartHamsa",baby:"letters",jerusalem:"heartHamsa",ahava:"heartHamsa",weddingSign:"heartHamsa",mitzvahSign:"letters",treeMem:"letters"};
 
-const UNSURE={"kid": ["letters", "Most people go with Hebrew letters. Their name on the wall."], "table": ["shelf", "The Shelf Sitter is a centerpiece that comes out every year."], "host": ["doorsign", "A Door Corner sign is a warm Hanukkah welcome for their home."], "teacher": ["winetag", "A Survival Kit wine tag is the easy teacher win. It is $15."], "mitzvah": ["mitzvahSign", "Most families pick the sign. It's the party piece, then their room."], "wedding": ["tree6", "Tree of Life with both names is my favorite for a couple."], "baby": ["baby", "The Baby Stats sign is the keepsake most people pick."], "home": ["heartHamsa", "A hamsa by the door is the classic new home gift."], "birthday": ["heartHamsa", "The Heart Hamsa is an easy yes, in their favorite color."], "grand": ["tree11", "The 11 inch fits up to 6 names, so every grandkid fits."]};
+const UNSURE={"kid": ["letters", "Most people go with Hebrew letters. Their name on the wall."], "host": ["winetag", "A Survival Kit wine tag is the easy host gift. It is $15."], "teacher": ["winetag", "A Survival Kit wine tag is the easy teacher win. It is $15."], "mitzvah": ["mitzvahSign", "Most families pick the sign. It's the party piece, then their room."], "wedding": ["tree6", "Tree of Life with both names is my favorite for a couple."], "baby": ["baby", "The Baby Stats sign is the keepsake most people pick."], "home": ["heartHamsa", "A hamsa by the door is the classic new home gift."], "birthday": ["heartHamsa", "The Heart Hamsa is an easy yes, in their favorite color."], "grand": ["tree11", "The 11 inch fits up to 6 names, so every grandkid fits."]};
 const OCC={
- table:{label:"Hanukkah, for my own table",hanukkah:true,ask:"How much would you like to spend? Are you thinking closer to $50 or closer to $100?",tiers:[["Closer to $50","doorsign"],["Closer to $100","shelf"]],why:{doorsign:"A Hanukkah welcome that greets everyone at your door.",shelf:"A centerpiece that comes out every year."}},
- host:{label:"Hanukkah host gift",hanukkah:true,ask:"How much would you like to spend? Are you thinking closer to $25 or closer to $50?",tiers:[["Closer to $25","winetag"],["Closer to $50","doorsign"]],why:{winetag:"A Survival Kit tag turns a bottle into a gift, $15.",doorsign:"A Hanukkah welcome for their front door."}},
- teacher:{label:"Teacher gifts",hanukkah:true,ask:"How much would you like to spend? Are you thinking under $15 each, or closer to $40 for a group gift from the class?",tiers:[["Under $15 each","miracle"],["Closer to $40, group gift","doorsign"]],why:{miracle:"A set of 2 for $12 makes a sweet teacher gift.",doorsign:"It hangs on the classroom door all eight nights, a lovely group gift."}},
+ host:{label:"Host gift",ask:"How much would you like to spend? Are you thinking closer to $25 or closer to $50?",tiers:[["Closer to $25","winetag"],["Closer to $50","namePlate"]],why:{winetag:"A Survival Kit tag turns a bottle into a gift, $15.",namePlate:"Their name in Hebrew by the door."}},
+ teacher:{label:"Teacher gifts",ask:"How much would you like to spend? Are you thinking under $15 each, or closer to $40 for a group gift from the class?",tiers:[["Under $15 each","winetag"],["Closer to $40, group gift","namePlate"]],why:{winetag:"A Survival Kit wine tag makes an easy teacher gift, $15.",namePlate:"Their name in Hebrew, a lovely group gift."}},
  kid:{label:"Gift for a child",pre:"Oh, fun.",ask:"Their name in Hebrew letters, or English letters with animals?",tiers:[["Hebrew letters","letters"],["English with animals","safari"]],why:{letters:"Their name on their bedroom wall, letter by letter.",safari:"Animals cut into every letter of their name."}},
  mitzvah:{label:"Bar or bat mitzvah",pre:"Mazel tov!",ask:"How much would you like to spend? Are you thinking around $100 for a sign or closer to $140 for a keepsake?",tiers:[["Around $100","mitzvahSign"],["Closer to $140","box"]],why:{mitzvahSign:"Their name on it, for the party and their room after.",box:"It holds the cards and memories from the day."}},
  wedding:{label:"Wedding or engagement",pre:"Mazel tov to them.",ask:"How much would you like to spend? Are you thinking closer to $65 or closer to $90?",tiers:[["Closer to $65","weddingSign"],["Closer to $90","tree6"]],why:{weddingSign:"Their family name and est. date for their first home.",tree6:"Both their names on one piece."}},
@@ -281,11 +280,11 @@ function open0(){
 }
 function browsing(){say("Enjoy. Shopping for yourself or a gift?");setChips([["For myself",forMe],["A gift",()=>{say("Oh, fun. What's the occasion?");setChips([...Object.entries(OCC).map(([k,o])=>[o.label,()=>pickOcc(k)]),["Just because",justBecause]])}],["Just looking around",bestSellers]])}
 function treatMe(){S.occ="home";say("Treat yourself, no reason needed. Here are my favorites for the home. Tap one to see every size and color.");const L=CAT.filter(([n])=>/hamsa|jerusalem|tree of life judaica|ahava|am yisrael|star of david wall|blessed home|prayer for israel/i.test(n)&&!/cap|tee|shirt/i.test(n));listCard("For your home",L);S.lastCat=L;S.occ=null;listChips()}
-function forMe(){say("Treat yourself. Is it for your Hanukkah table, or something for your home?");setChips([["My Hanukkah table",()=>pickOcc("table")],["Something for my home",()=>{S.occ="home";say("Here are my favorites for the home. Tap one to see every size and color.");const L=CAT.filter(([n])=>/hamsa|jerusalem|tree of life judaica|ahava|am yisrael|star of david wall|blessed home|prayer for israel/i.test(n)&&!/cap|tee|shirt/i.test(n));listCard("For your home",L);S.lastCat=L;after()}],["Show me everything",browseAll]])}
+function forMe(){treatMe()}
 const SHOPGROUPS=[
  ["Wall art and hamsas",/hamsa|wall art|wall plaque|wall hanging|wall charm|jerusalem|am yisrael chai wood|israel map|blessed home|peace love|prayer for israel|tree of life judaica|magen david|star of david wall|kiddush cup|birkat/i],
  ["Signs, plaques and keepsakes",/sign|plaque|keepsake|stand sign|pet portrait|door|welcome|wreath|golf/i],
- ["Hanukkah and holiday",/hanukkah|dreidel|shanah|shana|tovah|pomegranate|honey|passover|pesach|plagues|sweet new year/i],
+ ["Holiday",/shanah|shana|tovah|pomegranate|honey|passover|pesach|plagues|sweet new year/i],
  ["Table, kitchen and wine",/napkin|coaster|challah|board|wine|tag|table set|kiddush/i],
  ["Letters and names",/letter|alphabet|monogram|baby stats/i]
 ];
@@ -309,8 +308,8 @@ function pickOcc(k){
   if(o.hanukkah&&pastCutoff()){say("My Hanukkah order deadline has passed. Send me a message and I'll see what I can do.");handoffBtn();return}
   if(o.memorial){say("I'm so sorry. When do you need it?");setChips([["Within the week, for shiva",()=>{S.pick="treeMem";S.step="after";say("I can rush it. A rush is $30 minimum per item for my time, and you cover the faster postage, like next day air. Send me a message and I'll confirm the timing.");card("treeMem");objections()}],["For sheloshim, unveiling, or yahrzeit",()=>{recommend("treeMem","A lasting place for their name.")}]]);return}
   say((!S.noPre&&(S.pre||o.pre)?(S.pre||o.pre)+" ":"")+"When do you need it in hand?");S.pre=null;S.noPre=false;S.step="timing";
-  const hz=o.hanukkah||S.hanu;
-  setChips([["This week",()=>timing("rush")],["By early November",()=>timing("nov")],[hz?"By Hanukkah, Dec 4":"Later is fine",()=>timing(hz?"hanukkah":"later")]]);
+  
+  setChips([["This week",()=>timing("rush")],["Later is fine",()=>timing("later")]]);
 }
 function timing(t){
   S.when=t;const o=OCC[S.occ];
@@ -358,7 +357,7 @@ function objThink(){S.thinkN=(S.thinkN||0)+1;if(S.thinkN>=2){lastQ="I'm still de
 function pieceSwap(){if(!S.occ&&!S.pick)return restart();S.step="after";S.more=0;say("No problem. Same plan, different piece. Here's what else fits.");const before=log.children.length;moreOptionsQuiet();}
 function objTime(){const p=P[S.pick];const nm=p?p.name:"my piece";
   if(p&&p.pod){say("This one is printed and shipped by my print partner, so I can't promise a delivery date.");return objections()}
-const hz=(S.occ&&OCC[S.occ].hanukkah)||S.hanu;
+const hz=false;
   if(S.when==="rush"){say(`This week is tight, and I can rush it. A rush is $30 minimum per item for my time, plus the faster postage. Tap below and I'll confirm the timing for your date.`);lastQ=`I need the ${nm} this week. Can you get it to me in time?`;return handoffBtn()}
   if(S.when==="nov")return say("Yes. Order by Nov 10 and it ships by Nov 11."),objections();
   if(hz)return say("Yes. Order by Nov 10 for Hanukkah delivery. Need it sooner? A rush is $30 minimum per item for my time, plus the faster postage."),objections();
@@ -436,8 +435,8 @@ P.tree={name:"Tree of Life Wall Art",price:"$88 for 6 inch, $113 for 11 inch",sl
 
 // ---------- Budget matching ----------
 const N={mitzvahTree:70,keepsake:190,dreidel:48,dreidelName:58,miracle:12,namePlate:42,doorsign:42,shelf:95,winetag:15,mitzvahSign:70,box:138,weddingSign:65,tree6:88,tree11:113,treeMem:88,tree:88,letters:8,safari:8,farm:8,baby:75,heartHamsa:58,jerusalem:83,ahava:92,mug:18,honeyplate:75,tote:37};
-const POOL={kid:["safari","farm","letters"],table:["doorsign","shelf"],host:["winetag","doorsign","shelf"],teacher:["namePlate","winetag","mug","doorsign"],mitzvah:["letters","heartHamsa","mitzvahSign","mitzvahTree","box"],wedding:["heartHamsa","weddingSign","tree6","ahava","tree11","keepsake"],baby:["safari","letters","heartHamsa","baby"],home:["heartHamsa","jerusalem","ahava"],birthday:["mug","tote","heartHamsa","tree6","ahava"],grand:["keepsake","jerusalem","ahava","heartHamsa","tree6","tree11"],memorial:["letters","treeMem"]};
-const ANY=["winetag","mug","heartHamsa","tote","doorsign","weddingSign","baby","tree6","ahava","box"];
+const POOL={kid:["safari","farm","letters"],host:["winetag","namePlate","mug"],teacher:["namePlate","winetag","mug"],mitzvah:["letters","heartHamsa","mitzvahSign","mitzvahTree","box"],wedding:["heartHamsa","weddingSign","tree6","ahava","tree11","keepsake"],baby:["safari","letters","heartHamsa","baby"],home:["heartHamsa","jerusalem","ahava"],birthday:["mug","tote","heartHamsa","tree6","ahava"],grand:["keepsake","jerusalem","ahava","heartHamsa","tree6","tree11"],memorial:["letters","treeMem"]};
+const ANY=["winetag","mug","heartHamsa","tote","weddingSign","baby","tree6","ahava","box"];
 // ---------- New on the website, Oct 12 ----------
 P.onesie={name:"Chai Maintenance Baby Onesie",price:"$30",slug:W_ONESIE,custom:"Chai on the front with Maintenance underneath. A funny gift for a bris, baby naming, or shower. Printed and shipped by my print partner.",plain:true,pod:true,noProof:true,orderNote:"Pick your color and size on my shop page.",diff:"Chai on the front, Maintenance underneath. It's funny, and the new parents will get it. Printed and shipped by my print partner.",care:"Machine wash cold, tumble dry low. Do not iron and do not dry clean. Non-chlorine bleach only.",fixed:"This one is printed as shown."};
 DESC[W_ONESIE]=["Baby bodysuit with the Hebrew word chai on the front and Maintenance underneath. A gift for a bris, baby naming, or shower. 100 percent cotton","Sizes run preemie to 24 months in white, and newborn to 9 months in gray, blue, and pink. $30"];
@@ -459,10 +458,10 @@ function plainAnswers(t){const k=wearCtx(t);if(!k)return false;const p=P[k];
   if(has(t,"add a name","add my name","put a name","their name","personaliz","personalis","customiz","engrave","add text","custom text","change the words","different words","own words","monogram")){S.pick=k;lastQ=`Can I change or add to the ${p.name}?`;say(p.fixed+" For something different, tap below and send me your idea.");handoffBtn();return true}
   if(has(t,"dishwasher"," care "," wash ","laundry","dryer","machine wash"," iron ","clean")){S.pick=k;say(p.care);after();return true}
   return false}
-const HANUKKAH_OCC=["table","host","teacher"];
+const HANUKKAH_OCC=[];
 function parseBudget(t){const m=t.match(/\$\s*(\d{1,4})|(\d{1,4})\s*(\$|dollars|bucks)|(?:spend|budget|around|about|under|less than|max|up to|closer to)(?:\s+(?:is|of|was|at|around|about))?\s*\$?\s*(\d{1,4})/);if(!m)return null;if(m[4]){const rest=t.slice(m.index+m[0].length);if(/^\s*(letters?|inch|inches|in |"|names?|kids?|grandkids?|children|people|guests?|years?|months?|weeks?|days?|pieces?|of |x|feet|ft|sets?|coasters?|tags?|items?)/.test(rest))return null}const n=+(m[1]||m[2]||m[4]);return n>0?n:null}
 function byBudget(b){
-  const occ=S.occ;const hanukkah=HANUKKAH_OCC.includes(occ)||(S.pick&&/dreidel|miracle|doorsign|shelf/.test(S.pick));
+  const occ=S.occ;const hanukkah=HANUKKAH_OCC.includes(occ)||false;
   if(hanukkah&&b>=35&&b<=45){
     say(`Totally doable. Around $${b}, the Hanukkah Door Corner Welcome Sign is $42. It comes in four designs and four color palettes.`);
     S.pick="doorsign";card("doorsign");objections();return;
@@ -519,7 +518,7 @@ function localAnswer0(raw){
     if(m&&SZ.test(m[0])){say(`Here are the sizes for the ${pk.name}. ${m[0]}.`);return after()}
     lastQ=`What sizes does the ${pk.name} come in?`;say("I'd like to check the sizes on that one myself. Tap below and send it to me on WhatsApp. Your question is already typed in.");return handoffBtn()
   }
-  if(has(t,"far away","too early","too soon","plenty of time","a long way","months away","not until","way off","still time","time left")&&(has(t," hanukkah ","dec ","december","nov ","november","holiday","order","deadline","cutoff","cut off")||S.hanu||(S.occ&&OCC[S.occ]&&OCC[S.occ].hanukkah))){S.hanu=true;return say("Hanukkah starts Dec 4 this year. I make every piece myself and send a proof first. Nov 10 gives us time to get it right and get it to you."),resumeChips()}
+  if(has(t,"far away","too early","too soon","plenty of time","a long way","months away","not until","way off","still time","time left")&&(has(t," hanukkah ","dec ","december","nov ","november","holiday","order","deadline","cutoff","cut off")||S.hanu||(S.occ&&OCC[S.occ]&&OCC[S.occ].hanukkah))){S.hanu=true;return say("Every piece is made to order and ships the next business day after it's done. Need it by a certain date? A rush is $30 minimum per item for my time, plus the faster postage."),resumeChips()}
   {const r=REL.find(([w])=>t.includes(w));if(r&&S.occ&&(S.step==="timing"||S.step==="tier")){const who=r[0].trim();S.who=who;const o=OCC[S.occ];
     if(S.step==="timing"){say(`For your ${who}, perfect.`);S.noPre=true;return pickOcc(S.occ)}
     say(`For your ${who}, perfect. ${o.ask}`);return setChips([...o.tiers.map(([l,key])=>[l,()=>key==="HANDOFF"?bigTree():recommend(key,o.why[key])]),["Not sure, you pick",unsurePick]])}}
@@ -573,7 +572,7 @@ function localAnswer0(raw){
   if(has(t," hang"," hanger","mount it","wall hanging","frame it","framing")&&isQ0(t))return say("Wall pieces come ready to hang. At checkout you can ask for a hanger on the back, or tell me if you plan to frame it."),after();
   if(has(t,"each one","difference"," differ ","compare","which one","which is better"," vs ","versus","between them","between these")&&compareShown())return;
   if(has(t,"layered","made of","material"," thick"," thin ","thinner","flimsy","sturdy","fragile","delicate","how heavy","what kind of wood","is it wood","are they wood","all wood","plastic","acrylic")&&materialShown())return;
-  const HANU=/c?h+an+[aeiu]*k+[aeiu]*k*[aeiu]*h?/.test(t);
+  const HANU=false;
   if(HANU)S.hanu=true;
   if(has(t,"this week","tomorrow","few days","by friday","by the weekend","asap","right away"))S.when="rush";
   const isQ=/\?/.test(raw)||/^ (how|what|can|do|does|is|are|will|why|where|who) /.test(t)||has(t," do you "," can you "," can i "," is it "," is there "," are there "," do they "," does it "," ahve "," have it "," come in ");
@@ -593,7 +592,7 @@ function localAnswer0(raw){
     if(k){S.step=null;return timing(k)}
   }
   const CLAR=t.length<45&&!(catSearch(t).length&&has(t,"about","have","do you","any "))&&(has(t,"for what","what for","what do you mean","meaning","huh","why do you","why?","what?","explain","confused"," what ")||/^ (why|what|huh|meaning) $/.test(t));
-  if(S.step==="timing"&&CLAR){say("So I know it gets there in time. When's the big day?");return setChips([["This week",()=>timing("rush")],["By early November",()=>timing("nov")],["By Hanukkah, Dec 4",()=>timing("hanukkah")],["Not sure",()=>timing("later")]])}
+  if(S.step==="timing"&&CLAR){say("So I know it gets there in time. When's the big day?");return setChips([["This week",()=>timing("rush")],["Not sure",()=>timing("later")]])}
   if(S.step==="tier"&&CLAR){const o=OCC[S.occ];say(o.explain||("So I can pick the right piece at the right price for you. "+o.ask));return setChips([...o.tiers.map(([l,key])=>[l,()=>key==="HANDOFF"?bigTree():recommend(key,o.why[key])]),["Not sure, you pick",unsurePick]])}
   if(S.step==="tier"&&has(t,"not sure","dont know","don't know","idk","no idea","unsure","you pick","you choose","surprise me","whatever","either","no clue")){
     return unsurePick();
@@ -625,7 +624,7 @@ function localAnswer0(raw){
   const bud=parseBudget(t);
   if(bud&&!has(t,"ship","postage"))return byBudget(bud);
   if(has(t,"personaliz","personalis","customiz","engrave","add a name","name on","put a name","their name","monogram")&&!has(t,"letter"))return persAnswer();
-  if((has(t,"why","how come","so early","so soon"))&&has(t,"nov","cutoff","cut off","deadline","early","soon","order by"))return say("Hanukkah starts Dec 4 this year. I make every piece myself and send a proof first. Nov 10 gives us time to get it right and get it to you."),resumeChips();
+  if((has(t,"why","how come","so early","so soon"))&&has(t,"nov","cutoff","cut off","deadline","early","soon","order by"))return say("Every piece is made to order and ships the next business day after it's done. Need it by a certain date? A rush is $30 minimum per item for my time, plus the faster postage."),resumeChips();
   if(has(t,"discount","coupon"," code "," sale "," deal "," promo"))return say(new Date()<new Date("2027-01-06T00:00:00-05:00")?"Yes. Orders of $125 or more get 20% off automatically through January 5. Gift certificates are not included. Every order also gets free US shipping and a proof before I engrave.":"I don't run codes. Every order gets free US shipping and a proof before I engrave."),after();
   if(has(t,"return","refund","exchange"))return objReturn();
   if(has(t,"proof"))return say(S.pick==="letters"?"Hebrew letters get a proof if you ask. Just tell me when you order.":"Yes. Every engraved piece gets a proof to approve before I engrave anything. Hebrew letters get one if you ask."),after();
@@ -657,7 +656,7 @@ function localAnswer0(raw){
   const prod=[["onesie","onesie"],["bodysuit","onesie"],[" bris ","onesie"],["chai maintenance","onesie"],["dreidel","dreidel"],["coaster set","dreidel"],["miracle","miracle"],["door","doorsign"],["shelf","shelf"],["wine","winetag"],["keepsake box","box"],["tree of life","tree"],["ahava","ahava"],["jerusalem","jerusalem"],["hamsa","heartHamsa"],["wedding sign","weddingSign"],["baby stats","baby"],["name sign","baby"],["honey plate","honeyplate"],["mug","mug"],["tote","tote"],["mitzvah sign","mitzvahSign"]];
   for(const [w,k] of prod)if(t.includes(w)){if(P[k]&&DESC[P[k].slug])return lookup(k);return recommend(k,"")}
   // occasions
-  const occ=[["table","table"],[" host","host"],["teacher","teacher"],["mitzvah","mitzvah"],["bnai","mitzvah"],["wedding","wedding"],["engag","wedding"],["anniversary","wedding"],["baby","baby"],["newborn","baby"],["nursery","baby"],["housewarming","home"],["new home","home"],["new house","home"],["birthday","birthday"],["grandparent","grand"],["memorial","memorial"],["shiva","memorial"],["passed away","memorial"],["lost my","memorial"],["lost our","memorial"],["yahrzeit","memorial"],["unveiling","memorial"],["loss of","memorial"],["in memory","memorial"],["condolence","memorial"]];
+  const occ=[[" host","host"],["teacher","teacher"],["mitzvah","mitzvah"],["bnai","mitzvah"],["wedding","wedding"],["engag","wedding"],["anniversary","wedding"],["baby","baby"],["newborn","baby"],["nursery","baby"],["housewarming","home"],["new home","home"],["new house","home"],["birthday","birthday"],["grandparent","grand"],["memorial","memorial"],["shiva","memorial"],["passed away","memorial"],["lost my","memorial"],["lost our","memorial"],["yahrzeit","memorial"],["unveiling","memorial"],["loss of","memorial"],["in memory","memorial"],["condolence","memorial"]];
   const wb=w=>new RegExp("(^|[^a-z])"+w.trim().replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).test(t);
   for(const [w,k] of occ)if(wb(w)&&!same(k)){if(k==="wedding"&&wb("anniversary"))S.pre="Happy anniversary!";return pickOcc(k)}
   const KID=["child"," kid "," kids "," son ","daughter","grandson","granddaughter","niece","nephew","toddler"," boy"," girl","teen","little one"];
@@ -671,7 +670,7 @@ function localAnswer0(raw){
   if(HANU){
     if(has(t," host","hostess","dinner","party"))return pickOcc("host");
     if(has(t,"teacher"))return pickOcc("teacher");
-    if(has(t,"table","my home","our home","myself","for me","for us"))return pickOcc("table");
+    if(has(t,"table","my home","our home","myself","for me","for us"))return pickOcc("home");
     return say("Happy Hanukkah. Who's it for?"),setChips([["My own table",()=>pickOcc("table")],["A host",()=>pickOcc("host")],["A child",()=>pickOcc("kid")],["A teacher",()=>pickOcc("teacher")]]);
   }
   if(has(t,"gift","present","something for"))return say("Oh, fun. Who's it for, and what's the occasion?"),setChips(Object.entries(OCC).map(([k,o])=>[o.label,()=>pickOcc(k)]));
@@ -768,7 +767,7 @@ function sweep(t){
   if(has(t,"free shipping","shipping free","is shipping","shipping cost","shipping fee","shipping charge","cost to ship","cost for shipping","how much is shipping","how much for shipping","how much to ship")&&!has(t,"canada","israel","international","overseas","abroad","uk ","australia")){say("Yes. Shipping is free in the US.");after();return true}
   if(has(t,"food safe","food grade","food-safe","safe for food","eat off","safe to eat","serve food")){say("Yes. The challah board is finished with food-grade mineral oil after engraving. Hand wash it and re-oil as needed.");after();return true}
   if(has(t,"rush","expedite","overnight","next day air","faster shipping","need it fast","need it quick")&&!has(t,"why")){say("A rush is $30 minimum per item for my time, plus the faster postage. Tap below and I'll confirm timing for your date.");handoffBtn();return true}
-  if(has(t,"last day","last date","last chance to order","latest i can order","cutoff","cut off","deadline","how late can","order by when")&&!has(t,"why","how come")){say("Order by Nov 10 for Hanukkah delivery. Orders ship by Nov 11.");after();return true}
+  if(has(t,"last day","last date","last chance to order","latest i can order","cutoff","cut off","deadline","how late can","order by when")&&!has(t,"why","how come")){say("There is no order deadline right now. Every piece is made to order and ships the next business day after it's done.");after();return true}
   if(has(t,"most expensive","priciest","most pricey","top of the line","splurge","your best piece","fanciest")){say("My top pieces run from $190 to about $250. Who's it for, and what's the occasion?");occChips();return true}
   if(has(t,"i want to order","ready to order","how do i order","how do i buy","place an order","i want to buy","i d like to order","i would like to order","want to purchase")){
     if(S.pick&&P[S.pick]){close();return true}
