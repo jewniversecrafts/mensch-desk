@@ -203,6 +203,7 @@ const P={
  heartHamsa:{name:"Heart Hamsa Wall Decor",price:"from $58",slug:"heart-hamsa-wall-decor-3-sizes",custom:"A single layer of 1/8 inch wood. You pick the color. About 4 inch $58, 6 inch $78, 11.5 inch $108."},
  jerusalem:{name:"Jerusalem Hamsa Layered Wood Art",price:"from $83",slug:"jerusalem-hamsa-layered-wood-art",custom:"Layered Jerusalem skyline, and I can engrave the border. 6x6 $83 up to 10x10 $192.",name_cta:true},
  ahava:{name:"Ahava Heart Hebrew Stand Sign",price:"$92",slug:"ahava-heart-hebrew-wood-stand-sign",custom:"Hand-painted, and you pick the letter color."},
+ mitzvahTee:{name:"Bar Mitzvah Name T-shirt",price:"$34.99",slug:"personalized-bar-mitzvah-name-tee",custom:"Their name goes on it. Printed and shipped by my print partner.",pod:true},
  mug:{name:"Shalom Y'all Mug",price:"$17.99",slug:"colorful-hamsa-shalom-mug",custom:"Printed and shipped by my print partner."},
 };
 // lower listed tier for "too expensive"
@@ -210,14 +211,14 @@ const LOWER={keepsake:"tree11",dreidelName:"doorsign",dreidel:"doorsign",shelf:"
 
 const UNSURE={"kid": ["letters", "Most people go with Hebrew letters. Their name on the wall."], "host": ["winetag", "A Survival Kit wine tag is the easy host gift. It is $15."], "teacher": ["winetag", "A Survival Kit wine tag is the easy teacher win. It is $15."], "mitzvah": ["mitzvahSign", "Most families pick the sign. It's the party piece, then their room."], "wedding": ["tree6", "Tree of Life with both names is my favorite for a couple."], "baby": ["baby", "The Baby Stats sign is the keepsake most people pick."], "home": ["heartHamsa", "A hamsa by the door is the classic new home gift."], "birthday": ["heartHamsa", "The Heart Hamsa is an easy yes, in their favorite color."], "grand": ["tree11", "The 11 inch fits up to 6 names, so every grandkid fits."]};
 const OCC={
- host:{label:"Host gift",ask:"How much would you like to spend? Are you thinking closer to $25 or closer to $50?",tiers:[["Closer to $25","winetag"],["Closer to $50","namePlate"]],why:{winetag:"A Survival Kit tag turns a bottle into a gift, $15.",namePlate:"Their name in Hebrew by the door."}},
+ host:{label:"Host gift",ask:"How much are you looking to spend?",tiers:[["$25","winetag"],["$50","namePlate"]],why:{winetag:"A Survival Kit tag turns a bottle into a gift, $15.",namePlate:"Their name in Hebrew, ready to hang."}},
  teacher:{label:"Teacher gifts",ask:"How much would you like to spend? Are you thinking under $15 each, or closer to $40 for a group gift from the class?",tiers:[["Under $15 each","winetag"],["Closer to $40, group gift","namePlate"]],why:{winetag:"A Survival Kit wine tag makes an easy teacher gift, $15.",namePlate:"Their name in Hebrew, a lovely group gift."}},
  kid:{label:"Gift for a child",pre:"Oh, fun.",ask:"Their name in Hebrew letters, or English letters with animals?",tiers:[["Hebrew letters","letters"],["English with animals","safari"]],why:{letters:"Their name on their bedroom wall, letter by letter.",safari:"Animals cut into every letter of their name."}},
- mitzvah:{label:"Bar or bat mitzvah",pre:"Mazel tov!",ask:"How much would you like to spend? Are you thinking around $100 for a sign or closer to $140 for a keepsake?",tiers:[["Around $100","mitzvahSign"],["Closer to $140","box"]],why:{mitzvahSign:"Their name on it, for the party and their room after.",box:"It holds the cards and memories from the day."}},
- wedding:{label:"Wedding or engagement",pre:"Mazel tov to them.",ask:"How much would you like to spend? Are you thinking closer to $65 or closer to $90?",tiers:[["Closer to $65","weddingSign"],["Closer to $90","tree6"]],why:{weddingSign:"Their family name and est. date for their first home.",tree6:"Both their names on one piece."}},
- baby:{label:"New baby",pre:"Mazel tov!",ask:"How much would you like to spend? Are you thinking closer to $25, closer to $75, or a funny onesie?",tiers:[["Closer to $25","letters"],["Closer to $75","baby"],["A funny onesie, $30","onesie"]],why:{letters:"The baby's name on the nursery wall.",baby:"Name and stats, the keepsake from day one.",onesie:"Chai on the front, Maintenance underneath. Perfect for a bris, naming, or shower."}},
- home:{label:"New home",ask:"How much would you like to spend? Are you thinking closer to $35 or closer to $85?",tiers:[["Closer to $35","heartHamsa"],["Closer to $85","jerusalem"]],why:{heartHamsa:"A hamsa by the door blesses a new home.",jerusalem:"Jerusalem on their wall, from day one."}},
- birthday:{label:"Birthday",pre:"Happy birthday to them.",ask:"How much would you like to spend? Are you thinking closer to $35 or closer to $90?",tiers:[["Closer to $35","heartHamsa"],["Closer to $90","tree6"]],why:{heartHamsa:"Pretty, easy, and made in their favorite color.",tree6:"Their name in Hebrew, English, or any language."}},
+ mitzvah:{label:"Bar or bat mitzvah",pre:"Mazel tov!",ask:"How much are you looking to spend?",tiers:[["$50","mitzvahTee"],["$75","heartHamsa"],["$100+","mitzvahSign"]],why:{mitzvahTee:"Their name on a tee, printed by my print partner.",heartHamsa:"A blessing for their room, in their color.",mitzvahSign:"Their name on it, for the party and their room after."}},
+ wedding:{label:"Wedding or engagement",pre:"Mazel tov to them.",ask:"How much are you looking to spend?",tiers:[["$50","namePlate"],["$75","weddingSign"],["$100+","tree11"]],why:{namePlate:"Their name in Hebrew, ready to hang.",weddingSign:"Their family name and est. date for their first home.",tree11:"Both their names on one piece."}},
+ baby:{label:"New baby",pre:"Mazel tov!",ask:"How much are you looking to spend?",tiers:[["$25","letters"],["$50","onesie"],["$75","baby"],["$100+","baby"]],why:{letters:"The baby's name on the nursery wall.",onesie:"Chai on the front, Maintenance underneath.",baby:"Name and stats, the keepsake from day one."}},
+ home:{label:"New home",ask:"How much are you looking to spend?",tiers:[["$25","mug"],["$50","namePlate"],["$75","heartHamsa"],["$100+","jerusalem"]],why:{mug:"A warm little something for a new kitchen.",namePlate:"Their name in Hebrew by the door.",heartHamsa:"A hamsa by the door blesses a new home.",jerusalem:"Jerusalem on their wall, from day one."}},
+ birthday:{label:"Birthday",pre:"Happy birthday to them.",ask:"How much are you looking to spend?",tiers:[["$25","mug"],["$50","tote"],["$75","heartHamsa"],["$100+","tree11"]],why:{mug:"A cheerful gift they will use every day.",tote:"A fun one to carry everywhere.",heartHamsa:"Pretty, easy, and made in their favorite color.",tree11:"Their names on a Tree of Life."}},
  grand:{label:"Grandparents",ask:"I'm thinking Tree of Life with every grandkid's name on it. How many grandkids?",explain:"Each grandkid's name goes on a Tree of Life. The count tells me the size. How many grandkids?",tiers:[["1 or 2","tree6"],["3 to 6","tree11"],["7 or more","HANDOFF"]],why:{tree6:"The grandkids' names on one tree.",tree11:"Every grandkid's name on one tree."}},
  memorial:{label:"In memory of someone",memorial:true,pre:"I'm so sorry.",ask:null},
 };
@@ -302,7 +303,7 @@ function browseAll(){
     ["What's new",newPieces],["Most loved pieces",bestSellers]])}
 function newPieces(){say("Here is what is new in the shop. Tap one to see it.");const L=[W_SHALOM,W_CHAI,W_AHAVAMINI,W_CRYSTAL,"a-blessing-for-your-new-beginning",W_NAMEPLATE].map(sl=>CAT.find(c=>c[1]===sl)).filter(Boolean);listCard("New in the shop",L);S.lastCat=L;listChips()}
 function bestSellers(){say("Here are the pieces people love most. Tap one to see it.");const L=["custom-hebrew-name-cutouts-wood","heart-hamsa-wall-decor-3-sizes","tree-of-life-judaica-wall-plaque","jerusalem-hamsa-layered-wood-art","ahava-heart-hebrew-wood-stand-sign","personalized-tree-of-life-keepsake"].map(s=>CAT.find(c=>c[1]===s)).filter(Boolean);listCard("Most loved",L);S.lastCat=L;listChips()}
-function justBecause(){S.occ="birthday";S.step="tier";say("I love a just-because gift. How much would you like to spend? Are you thinking closer to $35 or closer to $90?");setChips([["Closer to $35",()=>recommend("heartHamsa","Pretty, easy, and made in their favorite color.")],["Closer to $90",()=>recommend("tree6","Their name on a Tree of Life, in Hebrew or English.")],["Not sure, you pick",unsurePick]])}
+function justBecause(){S.occ="birthday";S.step="tier";const o=OCC.birthday;say("I love a just-because gift. "+o.ask);setChips([...o.tiers.map(([l,k])=>[l,()=>recommend(k,o.why[k])]),["Not sure, you pick",unsurePick]])}
 function pickOcc(k){
   S.occ=k;const o=OCC[k];
   if(o.hanukkah&&pastCutoff()){say("My Hanukkah order deadline has passed. Send me a message and I'll see what I can do.");handoffBtn();return}
@@ -329,8 +330,10 @@ function recommend(key,why){
   S.lastWhy=why||"";
   let t=`I'd go with the ${p.name}, ${p.price}. ${why||""}`.trim();
   if(key==="dreidel"||key==="dreidelName")t+=" I'm making 20 sets this year.";
+  if(key==="letters"&&S.occ==="baby")t+=` Or English letters with animals, ${P.safari.price}.`;
+  if(key==="mitzvahTee")t+=" Hebrew letter cutouts of their name are another option, $7.99 to $14.99 per letter.";
   if(key==="letters")t+=" What size, 3 inch up to 10 inch?";
-  say(t);card(key);objections();
+  say(t);card(key);if(key==="letters"&&S.occ==="baby")card("safari");if(key==="mitzvahTee")card("letters");objections();
 }
 function objections(){
   setChips([
