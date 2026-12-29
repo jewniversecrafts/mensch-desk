@@ -485,7 +485,6 @@ IMG[W_CSET]="https://static.wixstatic.com/media/069071_b728b9fa17c847d999b231b77
 IMG[W_BIG]=IMG[W_SCRIPT];IMG[W_BIGRAW]=IMG[W_SCRIPTRAW];
 Object.assign(N,{cursiveSet:59,bigScript:15,bigScriptRaw:15});
 POOL.kid.push("cursiveSet");
-Object.entries({miracle:"Pick your set on my shop page.",doorsign:"Pick your design on my shop page.",shelf:"Pick your size and colors on my shop page.",heartHamsa:"Pick your size and color on my shop page.",ahava:"Pick your letter color on my shop page.",mug:"Pick your size and color on my shop page.",tote:"Order it on my shop page.",alefSet:"Order the set on my shop page.",cursiveSet:"Order the set on my shop page.",yallSign:"Order it on my shop page.",candleSet:"Order the set on my shop page."}).forEach(([k,n])=>{P[k].orderNote=n;P[k].noName=true});
 function newAnswers(t){
   if(candleAnswers(t))return true;
   const script=has(t,"cursive","script letter","script font","in script","hebrew script","script hebrew","script available"," ktav ","handwriting")&&!has(t,"prayer");
@@ -952,6 +951,7 @@ function logChat(kind,text){try{LOGN++;const pg=(document.referrer||location.hre
   fetch("https://docs.google.com/forms/d/e/1FAIpQLSfOKYWczmlHxFKeAlEAwGhzLctnlvvHehUmIHU672PPLh61NA/formResponse",{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.2054542687":msg})}).catch(()=>{})}catch(e){}}
 form.addEventListener("submit",e=>{e.preventDefault();const v=box.value.trim();if(!v||busy)return;box.value="";say(v,"me");chips.replaceChildren();lastQ=v;localAnswer(v);logChat("TYPED",v)});
 
+Object.entries({miracle:"Pick your set on my shop page.",doorsign:"Pick your design on my shop page.",shelf:"Pick your size and colors on my shop page.",heartHamsa:"Pick your size and color on my shop page.",ahava:"Pick your letter color on my shop page.",mug:"Pick your size and color on my shop page.",tote:"Order it on my shop page.",alefSet:"Order the set on my shop page.",cursiveSet:"Order the set on my shop page.",yallSign:"Order it on my shop page.",candleSet:"Order the set on my shop page."}).forEach(([k,n])=>{P[k].orderNote=n;P[k].noName=true});
 open();
 </script>
 
