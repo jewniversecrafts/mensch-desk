@@ -504,8 +504,8 @@ function newAnswers(t){
     if(m&&L[m[1]]){say(`${m[1]} inch letters are $${L[m[1]]} each. Type your word in Hebrew on the shop page.`);card(S.pick);closeLine();return true}
     if(has(t,"proof")){say("Letters get a proof if you ask. Just tell me when you order.");after();return true}}
   return false}
-P.candleSet={name:"Shabbat Candle Holder Set",price:"$48",slug:W_CANDLE,custom:"Two clear K9 crystal holders with Shabbat in Hebrew engraved inside one and Shalom inside the other, each with a small Star of David on both sides. Each is about 2 x 2 x 1.5 inches and holds one tealight.",orderNote:"Order the set on my shop page.",diff:"Shabbat on one and Shalom on the other, engraved inside the crystal, so the two sit on your table as a pair."};
-DESC[W_CANDLE]=["Set of two crystal Shabbat candle holders, Shabbat engraved on one and Shalom on the other, in Hebrew","$48"];
+P.candleSet={name:"Shabbat Candle Holder Set",price:"$48",slug:W_CANDLE,custom:"Two clear K9 crystal holders with Shabbat in Hebrew engraved inside one and Shalom inside the other, each with a small Star of David on both sides. Each is about 2 x 2 x 1.5 inches and holds one tealight. Tealights are not included.",orderNote:"Order the set on my shop page.",diff:"Shabbat on one and Shalom on the other, engraved inside the crystal, so the two sit on your table as a pair."};
+DESC[W_CANDLE]=["Set of two crystal Shabbat candle holders, Shabbat engraved on one and Shalom on the other, in Hebrew. Tealights are not included","$48"];
 IMG[W_CANDLE]="https://static.wixstatic.com/media/069071_2d34c012581f429596afe94835ea70f8~mv2.jpg";
 Object.assign(N,{candleSet:48});
 POOL.wedding.push("candleSet");POOL.home.push("candleSet");POOL.host.push("candleSet");
@@ -514,7 +514,7 @@ function candleAnswers(t){
   const wax=/\b(candles?|tea ?lights?)\b/.test(t),mine=S.pick==="candleSet";
   if(/\b(menorahs?|chanukiahs?|hanukkiahs?|candelabra|kiddush)\b/.test(t))return false;
   const show=line=>{S.pick="candleSet";S.step="after";say(line);card("candleSet");after();return true};
-  if((mine||holder)&&wax&&/\b(come|comes|include|included|includes)\b/.test(t)){S.pick="candleSet";lastQ="Do candles come with the Shabbat candle holders?";say("Let me check on that for you. Tap below and I'll confirm.");handoffBtn();return true}
+  if(wax&&/\b(come|comes|include|included|includes)\b/.test(t)){S.pick="candleSet";S.step="after";say("No, tealights are not included. Each holder takes one.");after();return true}
   if(mine&&has(t,"add a name","add my name","add our name"," our name","family name","a name","put a name","their name","personaliz","personalis","customiz","in english","english")){lastQ="Can the Shabbat candle holders be changed?";say("The set on my shop page is engraved in Hebrew. For something different, tap below and send me your idea.");handoffBtn();return true}
   if(mine&&has(t,"dishwasher"," care "," wash ","clean")){say("Wash by hand and skip anything abrasive. Never leave a burning candle unattended.");after();return true}
   if((mine||holder)&&has(t,"made of","material","real crystal","is it glass")){S.pick="candleSet";say("Solid K9 crystal, with the engraving inside so the surface stays smooth.");after();return true}
